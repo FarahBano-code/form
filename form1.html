@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1</title>
+    <style>
+        * {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+
+        .container {
+            height: 100vh;
+            margin: 0px;
+        }
+
+        .form {
+            display: inline-block;
+            height: 100vh;
+            width: 50%;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            bottom: 200px;
+        }
+
+        .pic {
+            display: inline-block;
+            height: 100vh;
+            width: 49%;
+        }
+
+        .pic img {
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+        }
+
+        .box {
+            padding: 100px;
+        }
+
+        .firstname input {
+            border: 2px solid black;
+            border-radius: 5px;
+            width: 500px;
+            height: 30px;
+            padding: 5px;
+            padding-left: 15px;
+            font-size: 20px;
+            margin: 10px;
+            overflow: hidden;
+        }
+
+        .lastname input {
+            border: 2px solid black;
+            border-radius: 5px;
+            width: 500px;
+            height: 30px;
+            padding: 5px;
+            padding-left: 15px;
+            font-size: 20px;
+            margin: 10px;
+            overflow: hidden;
+        }
+
+        .email input {
+            border: 2px solid black;
+            border-radius: 5px;
+            width: 500px;
+            height: 30px;
+            padding: 5px;
+            padding-left: 15px;
+            font-size: 20px;
+            margin: 10px;
+            overflow: hidden;
+        }
+
+        .password input {
+            border: 2px solid black;
+            border-radius: 5px;
+            width: 500px;
+            height: 30px;
+            padding: 5px;
+            padding-left: 15px;
+            font-size: 20px;
+            margin: 10px;
+            overflow: hidden;
+        }
+
+        .next input {
+            border: 2px solid rgb(102, 101, 101);
+            border-radius: 5px;
+            width: 100px;
+            height: 50px;
+            margin: 10px;
+            margin-top: 50px;
+            font-size: 20px;
+            color: white;
+            background-color: #34332f;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .enter {
+            font-size: 50px;
+            font-weight: 100;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="form">
+            <div class="enter">
+                Enter
+            </div>
+            <div class="box">
+                <form>
+                    <div class="firstname">
+                        <input type="text" placeholder="First Name">
+                    </div>
+                    <div class="lastname">
+                        <input type="text" placeholder="Last Name">
+                    </div>
+                    <div class="email">
+                        <input type="email" placeholder="Email">
+                    </div>
+                    <div class="password">
+                        <input type="password" placeholder="Password">
+                    </div>
+                </form>
+                <form action="form2.html">
+                    <div class="next">
+                        <input type="submit" value=" Next">
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="pic">
+            <img src="image/hxjkzl;.avif" alt="">
+        </div>
+    </div>
+    <script>
+     const  Name = document.getElementsByClassName(firstname);
+     const  email = document.getElementsByClassName(email);
+
+     Name.addeventlistener('click', () => {
+        const value = email.value;
+        localStorage.setItem("Name" , value)
+     })
+
+    </script>
+</body>
+
+</html>
+

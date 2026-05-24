@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>2</title>
+        <style>
+        * {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+
+        .container {
+            height: 100vh;
+            margin: 0px;
+        }
+
+        .form {
+            display: inline-block;
+            height: 100vh;
+            width: 50%;
+            justify-content: left;
+            text-align: left;
+            position: relative;
+            bottom: 150px;
+        }
+
+        .pic {
+            display: inline-block;
+            height: 100vh;
+            width: 49%;
+        }
+
+        .pic img {
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+        }
+
+        .box {
+            padding: 150px;
+        }
+
+        .Gender {
+            border-radius: 5px;
+            width: 500px;
+            padding: 5px;
+            font-size: 20px;
+            margin: 10px;
+            overflow: hidden;
+        }
+
+        .birth {
+            border-radius: 5px;
+            padding: 5px;
+            font-size: 20px;
+            margin: 10px;
+            overflow: hidden;
+        }
+
+        .birth input {
+            border: 2px solid black;
+            border-radius: 5px;
+            padding: 5px;
+            font-size: 20px;
+            margin: 10px;
+            overflow: hidden;
+        }
+
+        .religion {
+            border-radius: 5px;
+            width: 500px;
+            padding: 5px;
+            padding-left: 15px;
+            font-size: 20px;
+            margin: 10px;
+            overflow: hidden;
+        }
+
+        .cnic {
+            border-radius: 5px;
+            width: 500px;
+            padding: 5px;
+            font-size: 20px;
+            margin: 10px;
+            overflow: hidden;
+        }
+
+        .cnic input {
+            border: 2px solid black;
+            border-radius: 5px;
+            padding: 5px;
+            font-size: 20px;
+            margin: 10px;
+            overflow: hidden;
+        }
+
+        .next input {
+            border: 2px solid rgb(102, 101, 101);
+            border-radius: 5px;
+            width: 100px;
+            height: 50px;
+            margin: 10px;
+            margin-top: 40px;
+            margin-left: 20px;
+            font-size: 20px;
+            color: white;
+            background-color: #34332f;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .enter {
+            text-align: center;
+            font-size: 50px;
+            font-weight: 100;
+            margin-top: 50px;
+        }
+
+        button {
+            border: none;
+            background-color: white;
+        }
+    </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="form">
+                <div class="enter">
+                    Personal Information
+                </div>
+                <div class="box">
+                    <form>
+                        <div class="Gender" id="gender">
+                            Gender :
+                            Male <input type="radio" name="gender">
+                            Female <input type="radio" name="gender">
+                        </div>
+                        <div class="birth">
+                            Date of birth
+                            <input id="date" name="date" type="date"
+                                name="date">
+                        </div>
+                        <div class="cnic">
+                            CNIC :<input id="cnic" name="cnic" type="NUMBER"
+                                placeholder>
+                        </div>
+                        <div class="religion">
+                            <label for="religion">Religion :</label>
+                            <select name="religion" id="religion">
+                                <option value="islam">Islam</option>
+                                <option value="hindu">Hindu</option>
+                                <option value="isai">Isai</option>
+                                <option value="masihi">Maishi</option>
+                                <option value="other">Others</option>
+                            </select>
+                        </div>
+                        <div class="religion">
+                            <label for="nationality">Nationality :</label>
+                            <select name="nationality" id="nationality">
+                                <option value="pakistan">pakistan</option>
+                                <option value="korea">korea</option>
+                                <option value="china">china</option>
+                                <option value="japan">japan</option>
+                                <option value="arabia">arabia</option>
+                                <option value="america">america</option>
+                                <option value="other">other</option>
+                            </select>
+                        </div>
+                    </form>
+                    <form action="form3.html">
+                        <div class="next">
+                            <button onclick="save()">
+                                <input type="submit" value=" Next"> </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="pic">
+                <img src="image/hxjkzl;.avif" alt>
+            </div>
+        </div>
+        <script>
+        function save() {
+           const gender = document.querySelector('input[name="gender"]:checked')?.value || "";
+            const birth = document.getElementById("date").value;
+            const cnic = document.getElementById("cnic").value;
+            const religion = document.getElementById("religion").value;
+            const nationality = document.getElementById("nationality").value;
+            const info = {
+                gender:gender,
+                birth:birth,
+                cnic:cnic,
+                religion:religion,
+                nationality:nationality,
+            }
+                let infos = JSON.parse(localStorage.getItem("infos")) || [];
+               infos.push(info);
+               const infoes = JSON.stringify(infos);
+              localStorage.setItem("infos", infoes);
+            window.location.href = "storage.html";
+        }
+    </script>
+    </body>
+</html>

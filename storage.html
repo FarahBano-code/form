@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data table</title>
+    <style>
+    * {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      justify-items: center;
+      font-size:25px;
+    }
+
+    .heading {
+      margin: 40px;
+      font-size: 50px;
+      font-weight: bold;
+      /* color: #34332f; */
+      border-bottom: 2px solid #34332f;
+      padding-bottom: 0px;
+    }
+    
+  </style>
+    <body>
+      <div class="heading">Stored Data </div>
+      <table border="1" id="table">
+        <thead>
+          <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Password</th>
+          </tr>
+        </thead>
+        <tbody id="body">
+        </tbody>
+      </table>
+      <table border="1" id="tablies">
+        <thead>
+          <tr>
+            <th>Gender</th>
+            <th>Date of birth</th>
+            <th>CNIC</th>
+            <th>Religion</th>
+            <th>Nationality</th>
+          </tr>
+        </thead>
+        <tbody id="bodyes">
+        </tbody>
+      </table>
+      <table border="1" id="tables">
+        <thead>
+          <tr>
+            <th>Phone number</th>
+            <th>Current address</th>
+            <th>Permanent address</th>
+            <th>Another address</th>
+          </tr>
+        </thead>
+        <tbody id="bodys">
+        </tbody>
+      </table>
+      <script>
+  window.addEventListener('load', () => {
+  const user = localStorage.getItem("users");
+  const users = JSON.parse(user);
+  const tbody = document.getElementById("body");
+  users.forEach(user => {
+    const table = document.createElement("tr");
+    table.innerHTML = `
+      <td>${user.firstname}</td>
+      <td>${user.lastname}</td>
+      <td>${user.email}</td>
+      <td>${user.password}</td>
+    `;
+    tbody.appendChild(table);
+  });
+});
+window.addEventListener('load', () => {
+  const contact = localStorage.getItem("contacts");
+  const contacts = JSON.parse(contact);
+  const tbody = document.getElementById("bodys");
+
+  contacts.forEach(contact => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${contact.phone}</td>
+      <td>${contact.addres}</td>
+      <td>${contact.address}</td>
+      <td>${contact.addre}</td>
+    `;
+    tbody.appendChild(row);
+  });
+});
+window.addEventListener('load', () => {
+  const info = localStorage.getItem("infos");
+  const infos = JSON.parse(info);
+  const tbody = document.getElementById("bodyes");
+
+  infos.forEach(info => {
+    const column = document.createElement("tr");
+    column.innerHTML = `
+      <td>${info.gender}</td>
+      <td>${info.birth}</td>
+      <td>${info.cnic}</td>
+      <td>${info.religion}</td>
+      <td>${info.nationality}</td>
+    `;
+    tbody.appendChild(column);
+  });
+});
+  </script>
+    </body>
+  </html>
